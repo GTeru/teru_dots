@@ -49,7 +49,7 @@ Singleton {
 
     readonly property int barHeight: 30
     readonly property int barPadding: 8
-    readonly property int barHideDelay: 500    // ms after the mouse leaves before the bar hides
+    readonly property int barHideDelay: 5000   // ms after the mouse leaves before the bar hides
     readonly property int barRevealEdge: 2     // px strip at the top screen edge that reveals it
     readonly property int animDuration: 120
 
