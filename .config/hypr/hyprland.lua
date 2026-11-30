@@ -10,6 +10,7 @@ require("modules.layouts")     -- dwindle / master / scrolling, smart-gaps examp
 require("modules.misc")        -- misc, layers
 require("modules.input")       -- keyboard, touchpad, gestures, devices
 require("modules.keybinds")
+require("modules.fullscreen")  -- SUPER+SHIFT+F: fullscreen on its own workspace
 require("modules.rules")       -- window / layer rules
 require("modules.autostart")
 require("modules.quickshell")  -- Quickshell bar autostart
