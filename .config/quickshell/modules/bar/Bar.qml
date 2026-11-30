@@ -8,10 +8,13 @@ import qs.services
 
 // Top bar for a single screen. Instantiated once per monitor by shell.qml.
 //
-// Auto-hides: the bar slides up out of view `Theme.barHideDelay` ms after the
-// mouse leaves it. Touching the top screen edge (a thin invisible strip) brings it
-// back. Other reasons to show it (workspace change, rename, ...) are listed in
-// services/BarReveal.qml.
+// Sticky: always shown, reserving its height so windows tile below it.
+//
+// Auto-hides only while this monitor's workspace has a fullscreen window: the bar
+// slides up out of view `Theme.barHideDelay` ms after the mouse leaves it. Reasons
+// to show it again (workspace change, rename, ...) are listed in
+// services/BarReveal.qml. Over a fullscreen window it moves to the overlay layer
+// while visible, since Hyprland draws the top layer below fullscreen windows.
 PanelWindow {
     id: bar
     required property var modelData
@@ -20,14 +23,24 @@ PanelWindow {
     // Hyprland's view of this window's monitor.
     readonly property var monitor: Hyprland.monitorFor(screen)
 
+    // A window on this monitor's workspace is fullscreen (or maximized: Hyprland
+    // counts both). Fullscreen windows ignore the reserved space, so it stays
+    // reserved and windows never resize when this changes.
+    readonly property bool fullscreen: monitor?.activeWorkspace?.hasFullscreen ?? false
+
     anchors.top: true
     anchors.left: true
     anchors.right: true
     implicitHeight: Theme.barHeight
     color: "transparent"
 
-    // Float over windows instead of reserving space, so hiding doesn't resize them.
-    exclusionMode: ExclusionMode.Ignore
+    // Reserve the bar's height (ExclusionMode.Auto, the default).
+    exclusionMode: ExclusionMode.Auto
+
+    // Above a fullscreen window only while visible or sliding. Once hidden it drops
+    // back below, so nothing sits over a fullscreen game (input, tearing).
+    WlrLayershell.layer: fullscreen && (revealed || panel.y > -panel.height)
+        ? WlrLayer.Overlay : WlrLayer.Top
 
     // Take the keyboard only while renaming a workspace shown on this bar.
     readonly property bool renaming: WorkspaceNames.editingId !== -1
@@ -39,7 +52,7 @@ PanelWindow {
     // A BarReveal.hold() for this monitor (or all monitors) is active.
     readonly property bool holding: Object.values(BarReveal.holds)
         .some(m => m === "" || m === bar.monitor?.name)
-    readonly property bool revealed: held || holding || hover.hovered
+    readonly property bool revealed: !fullscreen || held || holding || hover.hovered
 
     function peek() {
         held = true;
@@ -71,7 +84,8 @@ PanelWindow {
         onHoveredChanged: hovered ? hideTimer.stop() : hideTimer.restart()
     }
 
-    // Invisible strip along the top edge; hovering it reveals the bar.
+    // Invisible strip along the top edge; hovering it reveals the bar. Over a
+    // fullscreen window the hidden bar is below it, so this only works without one.
     Item {
         id: edge
         anchors { top: parent.top; left: parent.left; right: parent.right }

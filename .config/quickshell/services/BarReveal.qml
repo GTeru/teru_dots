@@ -5,7 +5,8 @@ import Quickshell.Hyprland
 import Quickshell.Services.Pipewire
 import QtQuick
 
-// Central list of things that make the (auto-hiding) bar appear.
+// Central list of things that make the bar appear while it auto-hides (only when
+// its monitor's workspace has a fullscreen window; otherwise it's always shown).
 //
 // Two kinds of reveal, both per monitor (by Hyprland monitor name, "" = all monitors):
 //   peek(monitor)          show for Theme.barHideDelay, then hide again
