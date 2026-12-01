@@ -107,5 +107,10 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
+# mise: per-project tool versions (skipped when mise isn't installed)
+if (( $+commands[mise] )); then
+  eval "$(mise activate zsh)"
+fi
+
 # Starship prompt (overrides the oh-my-zsh theme prompt)
 eval "$(starship init zsh)"
