@@ -37,6 +37,16 @@ hl.window_rule({
     focus_on_activate = true,
 })
 
+hl.window_rule({
+    -- Path of Exile 2 (Steam app 2694490, under Proton/XWayland): present
+    -- frames immediately instead of waiting for vblank, to cut input lag.
+    -- Only takes effect while the game is fullscreen (borderless in-game).
+    name  = "poe2-tearing",
+    match = { class = "^steam_app_2694490$" },
+
+    immediate = true,
+})
+
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",

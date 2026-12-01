@@ -14,8 +14,10 @@ hl.config({
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
         resize_on_border = false,
 
-        -- Please see https://wiki.hypr.land/configuring/extra/tearing/ before you turn this on
-        allow_tearing = false,
+        -- Master switch only: a window tears only if it asks to or has an
+        -- `immediate` rule (see the game rules in rules.lua).
+        -- https://wiki.hypr.land/configuring/extra/tearing/
+        allow_tearing = true,
 
         layout = "dwindle",
     },
