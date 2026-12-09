@@ -19,7 +19,7 @@ PKGS=(
   git stow zsh eza starship curl wget unzip
   # desktop: Hyprland, bar, terminal, programs used by keybinds (hypr/modules/)
   hyprland xdg-desktop-portal-hyprland polkit quickshell ghostty dolphin
-  pipewire pipewire-pulse wireplumber brightnessctl playerctl wl-clipboard
+  pipewire pipewire-pulse wireplumber brightnessctl playerctl wl-clipboard grim slurp
   # fonts: emoji, Nerd Font (Quickshell and nvim icons)
   noto-fonts-emoji ttf-firacode-nerd
   # .webp wallpapers, wallpaper colors
