@@ -45,8 +45,19 @@ Singleton {
         return adapter.names[id] ?? "";
     }
 
+    // Name of an installed Chromium web app (Chrome, Brave, ... alike), or "". On Wayland
+    // their app id is "chrome-<32-letter app id>-<profile>", which is also the id of the
+    // .desktop file the browser wrote for it, so that entry's Name ("WhatsApp Web") is used.
+    // Reads applications.values so labels update once desktop entries are (re)loaded.
+    function webAppName(appId) {
+        if (!/^[a-z]+-[a-p]{32}-/.test(appId))
+            return "";
+        return DesktopEntries.applications.values.find(e => e.id === appId)?.name ?? "";
+    }
+
     // Short app name for a workspace's last-focused window (else its first one),
-    // from the Wayland app id: "com.mitchellh.ghostty" → "ghostty". "" when empty.
+    // from the Wayland app id: "com.mitchellh.ghostty" → "ghostty", or a web app's
+    // name (see webAppName). "" when empty.
     function appOf(id) {
         const ws = Hyprland.workspaces.values.find(w => w.id === id);
         const windows = ws?.toplevels?.values ?? [];
@@ -54,7 +65,7 @@ Singleton {
             return "";
         const win = windows.find(t => t.address === lastFocused[id]) ?? windows[0];
         const appId = win.wayland?.appId || win.lastIpcObject?.class || "";
-        const short = appId.split(".").pop().toLowerCase();
+        const short = (webAppName(appId) || appId.split(".").pop()).toLowerCase();
         return short.length > Config.workspaceAppNameMax ? short.slice(0, Config.workspaceAppNameMax - 1) + "…" : short;
     }
 
