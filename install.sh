@@ -22,6 +22,8 @@ PKGS=(
   pipewire pipewire-pulse wireplumber brightnessctl playerctl wl-clipboard grim slurp satty
   # fonts: emoji, Nerd Font (Quickshell and nvim icons)
   noto-fonts-emoji ttf-firacode-nerd
+  # bar timer: sound, launcher icon (breeze-icons)
+  sound-theme-freedesktop pipewire-audio breeze-icons
   # .webp wallpapers, wallpaper colors
   qt6-imageformats matugen
   # Claude Code notify hook (.claude/hooks/notify.sh): session titles, notify-send fallback.
@@ -65,8 +67,8 @@ if [[ ! -d "$HOME/.oh-my-zsh" ]]; then
 fi
 
 # 3. back up blockers, then stow.
-# Link units: each .config/<name>, .oh-my-zsh/custom, and other root entries
-# that .stow-local-ignore doesn't exclude.
+# Link units: each .config/<name>, .oh-my-zsh/custom, each file under .local, and
+# other root entries that .stow-local-ignore doesn't exclude.
 is_ignored() {
   local pat
   while IFS= read -r pat; do
@@ -84,6 +86,7 @@ for path in "$REPO"/.[!.]* "$REPO"/*; do
   case "$name" in
     .config) for c in "$path"/*; do [[ -e "$c" ]] && units+=(".config/${c##*/}"); done ;;
     .oh-my-zsh) units+=(".oh-my-zsh/custom") ;;
+    .local) while IFS= read -r f; do units+=("${f#"$REPO"/}"); done < <(find "$path" -type f) ;;
     *) units+=("$name") ;;
   esac
 done
@@ -97,6 +100,10 @@ for u in "${units[@]}"; do
   run mkdir -p "$(dirname "$BACKUP/$u")"
   run mv "$target" "$BACKUP/$u"
 done
+
+# ~/.local holds runtime state: create the folder first, so stow links only the file
+# instead of the whole directory.
+run mkdir -p "$HOME/.local/share/applications"
 
 log "Linking configs with stow"
 if ((DRY_RUN)); then

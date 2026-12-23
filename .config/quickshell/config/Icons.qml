@@ -46,6 +46,12 @@ Singleton {
     readonly property string lock: String.fromCodePoint(0xf033e)
     readonly property string close: String.fromCodePoint(0xf0156)
     readonly property string magnify: String.fromCodePoint(0xf0349)
+    readonly property string timerOutline: String.fromCodePoint(0xf051b)
+    readonly property string timer: String.fromCodePoint(0xf13ab)
+    readonly property string restart: String.fromCodePoint(0xf0709)
+    readonly property string repeat: String.fromCodePoint(0xf0456)
+    readonly property string plus: String.fromCodePoint(0xf0415)
+    readonly property string minus: String.fromCodePoint(0xf0374)
 
     // Weather (services/Weather.qml)
     readonly property string weatherSunny: String.fromCodePoint(0xf0599)

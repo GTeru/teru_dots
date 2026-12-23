@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Timer
+GenericName=Countdown Timer
+Comment=Countdown timers and stopwatch in the bar
+Exec=qs ipc call popup open timer
+Icon=/usr/share/icons/breeze/apps/48/ktimer.svg
+Keywords=countdown;alarm;pomodoro;stopwatch;
+Categories=Utility;

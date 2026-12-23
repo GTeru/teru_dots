@@ -81,6 +81,25 @@ Singleton {
         show(id, mon, false);
     }
 
+    // For launcher entries (`qs ipc call popup open <id>`): opens after the launcher
+    // has faded out. A popup opened before that loses its focus grab, and closes,
+    // when the launcher unmaps. Never closes an open popup, unlike toggle().
+    property string pendingId: ""
+    property string pendingMonitor: ""
+
+    function openAfterLauncher(id, mon) {
+        pendingId = id;
+        pendingMonitor = mon;
+        openTimer.restart();
+    }
+
+    Timer {
+        id: openTimer
+        interval: Theme.popupAnimDuration   // the launcher closes in 60% of this
+        onTriggered: if (!root.isOpen(root.pendingId, root.pendingMonitor) || root.peeking)
+            root.show(root.pendingId, root.pendingMonitor, false)
+    }
+
     function peek(id, mon) {
         if (!ready)
             return;

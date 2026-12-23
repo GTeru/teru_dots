@@ -54,11 +54,13 @@ ShellRoot {
         function rename(): void { WorkspaceNames.startRename(); }
     }
 
-    // `qs ipc call popup toggle <volume|network|bluetooth|battery|media|notifications|clock|calendar>` → toggle a
+    // `qs ipc call popup toggle <volume|network|bluetooth|battery|media|notifications|clock|calendar|timer>` → toggle a
     // bar popup on the focused monitor. `qs ipc call popup close` closes it.
+    // Launcher entries use `popup open <id>` instead (see Popups.openAfterLauncher).
     IpcHandler {
         target: "popup"
         function toggle(id: string): void { Popups.toggle(id, BarReveal.focusedMonitor()); }
+        function open(id: string): void { Popups.openAfterLauncher(id, BarReveal.focusedMonitor()); }
         function close(): void { Popups.close(); }
     }
 

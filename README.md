@@ -9,6 +9,7 @@ Personal dotfiles, managed with [GNU Stow](https://www.gnu.org/software/stow/).
 | `.config/hypr/`       | `~/.config/hypr`        | Hyprland (Lua config, split into `modules/`) |
 | `.config/quickshell/` | `~/.config/quickshell`  | Quickshell status bar              |
 | `.config/matugen/`    | `~/.config/matugen`     | Wallpaper colors for Ghostty and Hyprland borders |
+| `.local/share/applications/` | `~/.local/share/applications/*` | Launcher entries (file-level links) |
 | `.claude/`            | `~/.claude/*`           | Claude Code `settings.json` + `hooks/notify.sh` (file-level links) |
 
 ## How it works
