@@ -19,12 +19,13 @@ PKGS=(
   git stow zsh eza starship curl wget unzip
   # desktop: Hyprland, bar, terminal, programs used by keybinds (hypr/modules/)
   hyprland xdg-desktop-portal-hyprland polkit quickshell ghostty dolphin
-  pipewire pipewire-pulse wireplumber brightnessctl playerctl wl-clipboard grim slurp
+  pipewire pipewire-pulse wireplumber brightnessctl playerctl wl-clipboard grim slurp satty
   # fonts: emoji, Nerd Font (Quickshell and nvim icons)
   noto-fonts-emoji ttf-firacode-nerd
   # .webp wallpapers, wallpaper colors
   qt6-imageformats matugen
-  # Claude Code notify hook (.claude/hooks/notify.sh): session titles, notify-send fallback
+  # Claude Code notify hook (.claude/hooks/notify.sh): session titles, notify-send fallback.
+  # libnotify also shows the screenshot's Draw button (hypr/scripts/screenshot.sh)
   jq libnotify
   # neovim + its tools (.config/nvim/README.md)
   neovim base-devel ripgrep fd lazygit mise tree-sitter-cli python-pipx

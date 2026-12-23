@@ -14,12 +14,8 @@ hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only (was SUPER+J, now used for vim focus)
 
--- Screenshot: select an area, save it to ~/Pictures/Screenshots and copy it to the clipboard
--- (Escape cancels: nothing is saved and the clipboard is left alone)
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(
-    'region=$(slurp) && dir="$HOME/Pictures/Screenshots" && mkdir -p "$dir"'
-    .. ' && f="$dir/$(date +%F_%H-%M-%S).png" && grim -g "$region" "$f" && wl-copy --type image/png < "$f"'
-))
+-- Screenshot: select an area, then draw on it from the notification (scripts/screenshot.sh)
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot.sh"))
 
 -- Move focus with mainMod + arrow keys (or h/j/k/l below)
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
